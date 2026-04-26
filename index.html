@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASTORIA | Coffee Events - Producción de Eventos</title>
+    <meta name="description" content="CASTORIA Coffee Events. Producción de eventos, café de especialidad y catering premium para crear experiencias memorables.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS CSS for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Modern line icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coral: {
+                            DEFAULT: '#E65C5C', /* Ajustado al tono del nuevo logo */
+                            hover: '#D44A4A'
+                        },
+                        dark: '#2A2A2A', /* Un negro más suave para contrastar con el beige */
+                        light: '#FFFFFF',
+                        beige: '#FDFBF7', /* Ajustado al fondo crema del logo */
+                        whatsapp: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'], /* Fuente alta tipo logo */
+                        poppins: ['Poppins', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.1)',
+                        'card': '0 20px 40px -5px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-beige text-dark font-sans antialiased overflow-x-hidden selection:bg-coral selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 backdrop-blur-md bg-dark/80 border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-4 group">
+                <!-- Fallback icon / Logo img -->
+                <div class="relative w-16 h-16 overflow-hidden flex items-center justify-center bg-white/95 rounded-full p-1 border border-white/20 shadow-lg">
+                    <img src="img/logo_transparent.png" alt="CASTORIA Logo" class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300 onerror-hide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i class="ph ph-paw-print text-coral text-3xl hidden drop-shadow-md"></i>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="font-heading font-bold text-2xl tracking-widest text-white leading-none">CASTORIA</span>
+                    <span class="font-poppins font-medium text-[0.65rem] tracking-[0.2em] text-coral uppercase mt-1">Coffee Events</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="text-sm font-medium hover:text-coral transition-colors">Inicio</a>
+                <a href="#features" class="text-sm font-medium hover:text-coral transition-colors">Diferenciadores</a>
+                <a href="#servicios" class="text-sm font-medium hover:text-coral transition-colors">Servicios</a>
+                <a href="#nosotros" class="text-sm font-medium hover:text-coral transition-colors">Nosotros</a>
+                <a href="#galeria" class="text-sm font-medium hover:text-coral transition-colors">Galería</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <a href="#cotiza" class="hidden md:flex items-center gap-2 bg-coral hover:bg-coral-hover text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-lg hover:shadow-coral/30 hover:-translate-y-0.5">
+                    Cotizar
+                </a>
+                <a href="https://wa.me/56912345678" target="_blank" class="flex items-center justify-center bg-whatsapp hover:bg-[#1DA851] text-white w-10 h-10 rounded-full transition-all shadow-lg hover:shadow-whatsapp/30 hover:-translate-y-0.5" aria-label="WhatsApp">
+                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                </a>
+                
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-coral transition-colors">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-dark/95 backdrop-blur-xl border-b border-white/10 flex flex-col p-6 gap-4">
+            <a href="#hero" class="mobile-link text-lg font-medium hover:text-coral transition-colors">Inicio</a>
+            <a href="#features" class="mobile-link text-lg font-medium hover:text-coral transition-colors">Diferenciadores</a>
+            <a href="#servicios" class="mobile-link text-lg font-medium hover:text-coral transition-colors">Servicios</a>
+            <a href="#nosotros" class="mobile-link text-lg font-medium hover:text-coral transition-colors">Nosotros</a>
+            <a href="#galeria" class="mobile-link text-lg font-medium hover:text-coral transition-colors">Galería</a>
+            <a href="#cotiza" class="mobile-link text-lg font-medium text-coral transition-colors mt-2">Cotizar ahora</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Catering Event" class="w-full h-full object-cover">
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-dark/60 backdrop-blur-[2px]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center" data-aos="fade-up" data-aos-duration="1000">
+            <!-- Logo Icon Large -->
+            <div class="w-48 h-48 mb-8 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-glass p-6 overflow-hidden group">
+                <img src="img/logo_transparent.png" alt="CASTORIA Logo Hero" class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-tight uppercase tracking-wide">
+                <span class="text-coral">Producción</span> de eventos <br>
+                y <span class="font-poppins font-light italic lowercase">Coffee Catering</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl font-poppins">
+                Creamos experiencias memorables con producción de eventos integrales y café de especialidad para exigencias corporativas y particulares.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#cotiza" class="bg-coral hover:bg-coral-hover text-white px-8 py-4 rounded-full font-medium text-lg transition-all shadow-lg hover:shadow-coral/40 hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Cotizar ahora <i class="ph ph-arrow-right"></i>
+                </a>
+                <a href="#servicios" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full font-medium text-lg transition-all hover:-translate-y-1 flex items-center justify-center">
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#features" class="text-white/70 hover:text-white transition-colors">
+                <i class="ph ph-caret-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-beige">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-coral font-semibold tracking-wider text-sm uppercase">Nuestra Promesa</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-dark mt-2">¿Por qué elegir CASTORIA?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="group bg-white p-8 rounded-3xl shadow-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-coral/10 text-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all duration-300">
+                        <i class="ph ph-cooking-pot text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-semibold mb-3">Producción a Medida</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Eventos diseñados a medida para adaptarse a las necesidades y temática de tu empresa o celebración.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group bg-white p-8 rounded-3xl shadow-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-coral/10 text-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all duration-300">
+                        <i class="ph ph-coffee-bean text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-semibold mb-3">Coffee Break Premium</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Café de especialidad preparado por baristas profesionales para elevar la energía.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group bg-white p-8 rounded-3xl shadow-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-coral/10 text-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all duration-300">
+                        <i class="ph ph-buildings text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-semibold mb-3">Eventos Corporativos</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Puntualidad, elegancia y un servicio impecable para dejar la mejor impresión en tu empresa.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="group bg-white p-8 rounded-3xl shadow-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-coral/10 text-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all duration-300">
+                        <i class="ph ph-star text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-semibold mb-3">Atención Integral</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Nos encargamos de cada detalle, desde el montaje hasta el servicio, para que tú disfrutes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-right">
+                <div>
+                    <span class="text-coral font-semibold tracking-wider text-sm uppercase">Lo que hacemos</span>
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold text-dark mt-2">Nuestros Servicios</h2>
+                </div>
+                <a href="#cotiza" class="hidden md:inline-flex items-center gap-2 text-coral hover:text-coral-hover font-medium group transition-colors mt-4 md:mt-0">
+                    Ver catálogo completo <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group rounded-3xl overflow-hidden bg-beige shadow-card hover:shadow-xl transition-all duration-500 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=2162&auto=format&fit=crop" alt="Eventos Corporativos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-heading font-bold text-white">Eventos Corporativos</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 line-clamp-3">Desayunos, almuerzos de negocios, fiestas de fin de año y lanzamientos. Diseñamos menús que reflejan la identidad de tu empresa.</p>
+                        <a href="https://wa.me/56912345678?text=Hola,%20me%20interesa%20el%20servicio%20de%20Eventos%20Corporativos" target="_blank" class="w-full inline-flex justify-center items-center gap-2 bg-dark hover:bg-dark/80 text-white py-3 px-6 rounded-xl font-medium transition-colors">
+                            <i class="ph-fill ph-whatsapp-logo text-whatsapp text-xl"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group rounded-3xl overflow-hidden bg-beige shadow-card hover:shadow-xl transition-all duration-500 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533143707019-edb6c045c944?q=80&w=2070&auto=format&fit=crop" alt="Eventos Privados" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-heading font-bold text-white">Eventos Privados</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 line-clamp-3">Matrimonios, cumpleaños, aniversarios y celebraciones íntimas. Nos encargamos de la gastronomía para que tú te dediques a disfrutar.</p>
+                        <a href="https://wa.me/56912345678?text=Hola,%20me%20interesa%20el%20servicio%20de%20Eventos%20Privados" target="_blank" class="w-full inline-flex justify-center items-center gap-2 bg-dark hover:bg-dark/80 text-white py-3 px-6 rounded-xl font-medium transition-colors">
+                            <i class="ph-fill ph-whatsapp-logo text-whatsapp text-xl"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group rounded-3xl overflow-hidden bg-beige shadow-card hover:shadow-xl transition-all duration-500 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2069&auto=format&fit=crop" alt="Coffee Catering" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-heading font-bold text-white">Coffee Catering</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 line-clamp-3">Llevamos la experiencia de una cafetería de especialidad a tu evento con baristas profesionales, arte latte y pastelería fina.</p>
+                        <a href="https://wa.me/56912345678?text=Hola,%20me%20interesa%20el%20servicio%20de%20Coffee%20Catering" target="_blank" class="w-full inline-flex justify-center items-center gap-2 bg-dark hover:bg-dark/80 text-white py-3 px-6 rounded-xl font-medium transition-colors">
+                            <i class="ph-fill ph-whatsapp-logo text-whatsapp text-xl"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 text-center md:hidden" data-aos="fade-up">
+                <a href="#cotiza" class="inline-flex items-center gap-2 text-coral font-medium">
+                    Ver catálogo completo <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Blocks (Alta Brasa Style) -->
+    <section class="overflow-hidden">
+        <!-- Block 1 -->
+        <div class="flex flex-col lg:flex-row min-h-[600px]">
+            <div class="w-full lg:w-1/2 bg-dark text-white p-12 lg:p-24 flex flex-col justify-center" data-aos="fade-right">
+                <div class="mb-6 w-16 h-1 bg-coral"></div>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">La Verdadera <br><span class="text-coral italic font-light">Coffee Experience</span></h2>
+                <p class="text-gray-300 text-lg mb-8 max-w-md leading-relaxed">
+                    No solo servimos café; creamos un momento de pausa y deleite. Nuestros granos son seleccionados de los mejores orígenes, tostados a la perfección y extraídos con maestría.
+                </p>
+                <a href="#cotiza" class="inline-flex items-center gap-2 text-white hover:text-coral font-medium group transition-colors uppercase tracking-widest text-sm">
+                    Solicitar Experiencia <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+            <div class="w-full lg:w-1/2 h-[500px] lg:h-auto relative" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1507133750070-44122514eadd?q=80&w=2069&auto=format&fit=crop" alt="Coffee Experience" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="flex flex-col lg:flex-row-reverse min-h-[600px]">
+            <div class="w-full lg:w-1/2 bg-beige text-dark p-12 lg:p-24 flex flex-col justify-center" data-aos="fade-left">
+                <div class="mb-6 w-16 h-1 bg-coral"></div>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">Producción de Eventos <br><span class="text-dark italic font-light font-poppins">Premium</span></h2>
+                <p class="text-gray-600 text-lg mb-8 max-w-md leading-relaxed">
+                    Creaciones culinarias que despiertan los sentidos. Trabajamos con ingredientes frescos y de temporada para ofrecer bocados que son pequeñas obras de arte gastronómicas.
+                </p>
+                <a href="#cotiza" class="inline-flex items-center gap-2 text-dark hover:text-coral font-medium group transition-colors uppercase tracking-widest text-sm border-b-2 border-transparent hover:border-coral pb-1 w-max font-poppins">
+                    Cotizar Evento <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+            <div class="w-full lg:w-1/2 h-[500px] lg:h-auto relative" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Catering Premium" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 relative" data-aos="zoom-in-right">
+                    <div class="absolute inset-0 bg-coral rounded-3xl translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6"></div>
+                    <img src="https://images.unsplash.com/photo-1517254456976-ee8682099819?q=80&w=2080&auto=format&fit=crop" alt="Equipo CASTORIA" class="relative z-10 w-full rounded-3xl shadow-2xl object-cover h-[500px]">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-4 animate-bounce-slow">
+                        <div class="w-12 h-12 bg-coral/10 rounded-full flex items-center justify-center text-coral">
+                            <i class="ph-fill ph-heart text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-xl">+5 Años</p>
+                            <p class="text-gray-500 text-sm">creando momentos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <span class="text-coral font-semibold tracking-wider text-sm uppercase">Nuestra Historia</span>
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold text-dark mt-2 mb-6">Nos enfocamos en cada detalle</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        CASTORIA nació con una convicción clara: la comida y el café no son solo sustento, son el corazón de cualquier encuentro. Al igual que nuestro castor insignia, somos trabajadores, detallistas y construimos experiencias sólidas y acogedoras.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Nuestro equipo de chefs y baristas se esfuerza por brindar no solo un servicio, sino una experiencia sensorial completa, donde la elegancia se encuentra con el sabor.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="font-heading font-bold text-3xl text-coral mb-1">+500</p>
+                            <p class="text-gray-500">Eventos realizados</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-3xl text-coral mb-1">100%</p>
+                            <p class="text-gray-500">Clientes satisfechos</p>
+                        </div>
+                    </div>
+
+                    <p class="font-heading italic text-xl text-dark/80 border-l-4 border-coral pl-4">
+                        "Hacemos de cada detalle, algo memorable."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-24 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-coral font-semibold tracking-wider text-sm uppercase">Inspiración visual</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mt-2">Nuestros Eventos</h2>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                <!-- Gallery Item -->
+                <div class="relative group rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2069&auto=format&fit=crop" alt="Evento 1" class="w-full object-cover rounded-2xl group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <i class="ph ph-magnifying-glass-plus text-4xl text-white drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item -->
+                <div class="relative group rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1547638375-ebf04735d792?q=80&w=1969&auto=format&fit=crop" alt="Evento 2" class="w-full object-cover rounded-2xl group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <i class="ph ph-magnifying-glass-plus text-4xl text-white drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item -->
+                <div class="relative group rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?q=80&w=2044&auto=format&fit=crop" alt="Evento 3" class="w-full object-cover rounded-2xl group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <i class="ph ph-magnifying-glass-plus text-4xl text-white drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item -->
+                <div class="relative group rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" alt="Evento 4" class="w-full object-cover rounded-2xl group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <i class="ph ph-magnifying-glass-plus text-4xl text-white drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item -->
+                <div class="relative group rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1520177083072-fb1e6d4263f1?q=80&w=2069&auto=format&fit=crop" alt="Evento 5" class="w-full object-cover rounded-2xl group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <i class="ph ph-magnifying-glass-plus text-4xl text-white drop-shadow-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="https://instagram.com" target="_blank" class="inline-flex items-center gap-2 border border-white/30 hover:border-coral hover:bg-coral hover:text-white text-white px-8 py-3 rounded-full font-medium transition-all">
+                    <i class="ph ph-instagram-logo text-xl"></i> Ver más en Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Quote Form Section -->
+    <section id="cotiza" class="py-24 bg-beige relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-coral/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-dark/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-dark mb-4">Cotiza tu Evento</h2>
+                <p class="text-gray-600 text-lg">Déjanos tus datos y nos pondremos en contacto contigo para crear una propuesta a la medida.</p>
+            </div>
+
+            <div class="bg-white/70 backdrop-blur-xl p-8 md:p-12 rounded-3xl shadow-glass border border-white/50" data-aos="zoom-in" data-aos-delay="100">
+                <form id="quote-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Nombre -->
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm" placeholder="Ej. Juan Pérez">
+                        </div>
+                        <!-- Empresa -->
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">Empresa (Opcional)</label>
+                            <input type="text" id="company" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm" placeholder="Ej. ACME Corp">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm" placeholder="tu@email.com">
+                        </div>
+                        <!-- Teléfono -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono / WhatsApp *</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm" placeholder="+56 9 1234 5678">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Tipo de Evento -->
+                        <div>
+                            <label for="event-type" class="block text-sm font-medium text-gray-700 mb-2">Tipo de Evento *</label>
+                            <select id="event-type" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm text-gray-700 appearance-none cursor-pointer">
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="corporativo">Evento Corporativo</option>
+                                <option value="privado">Evento Privado / Social</option>
+                                <option value="coffee">Coffee Catering</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <!-- Fecha -->
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Fecha Estimada *</label>
+                            <input type="date" id="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm text-gray-700">
+                        </div>
+                    </div>
+
+                    <!-- Mensaje -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Detalles del evento *</label>
+                        <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent transition-all shadow-sm resize-none" placeholder="Cuéntanos más sobre el número de invitados, lugar, etc."></textarea>
+                    </div>
+
+                    <!-- Feedback visual -->
+                    <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                    <!-- Botón -->
+                    <button type="submit" class="w-full bg-coral hover:bg-coral-hover text-white py-4 rounded-xl font-heading font-bold text-lg transition-all shadow-lg hover:shadow-coral/40 hover:-translate-y-1 flex justify-center items-center gap-2">
+                        Enviar Cotización <i class="ph ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 overflow-hidden bg-white/10 rounded-full flex justify-center items-center">
+                             <i class="ph-fill ph-paw-print text-coral text-2xl"></i>
+                        </div>
+                        <span class="font-heading font-bold text-2xl tracking-wider text-white">CASTORIA</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 font-poppins">
+                        Hacemos de cada detalle, algo memorable. Producción integral de eventos y café de especialidad.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+                            <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-heading font-semibold text-lg mb-6">Navegación</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#hero" class="text-gray-400 hover:text-coral transition-colors text-sm">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-coral transition-colors text-sm">Servicios</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-coral transition-colors text-sm">Nosotros</a></li>
+                        <li><a href="#galeria" class="text-gray-400 hover:text-coral transition-colors text-sm">Galería</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-heading font-semibold text-lg mb-6">Servicios</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-coral transition-colors text-sm">Eventos Corporativos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-coral transition-colors text-sm">Eventos Privados</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-coral transition-colors text-sm">Coffee Catering</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-coral transition-colors text-sm">Matrimonios</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-heading font-semibold text-lg mb-6">Contacto</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-map-pin text-coral text-xl mt-0.5"></i>
+                            <span class="text-gray-400 text-sm">Av. Providencia 1234, Santiago, Chile.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-phone text-coral text-xl"></i>
+                            <span class="text-gray-400 text-sm">+56 9 1234 5678</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-envelope text-coral text-xl"></i>
+                            <span class="text-gray-400 text-sm">contacto@castoria.cl</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© CASTORIA 2026. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Términos y condiciones</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Política de privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

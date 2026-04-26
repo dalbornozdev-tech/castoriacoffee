@@ -1,0 +1,53 @@
+/* Custom Utilities and Micro-animations */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .shadow-glass {
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0B0B;
+}
+::-webkit-scrollbar-thumb {
+    background: #FF6B6B;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #FF5252;
+}
+
+/* Slow Bounce Animation for badges */
+@keyframes bounce-slow {
+    0%, 100% {
+        transform: translateY(-5%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+}
+.animate-bounce-slow {
+    animation: bounce-slow 3s infinite;
+}
+
+/* Fix for background image selection */
+::selection {
+    background-color: #FF6B6B;
+    color: white;
+}
+
+/* Prevent image dragging to keep it clean */
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
